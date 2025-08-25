@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Geetanjali | Portfolio</title>
+  <style>
+    :root {
+      --primary: #5A189A;
+      --secondary: #9D4EDD;
+      --light: #f3f4f6;
+      --dark: #1f2937;
+      --text: #333;
+      --shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow);
+      transition: background 0.3s ease;
+    }
+    header:hover {
+      background: #4a147d;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    nav {
+      margin-top: 25px;
+    }
+    .desktop-nav a {
+      color: white;
+      margin: 0 18px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+    .desktop-nav a:hover {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+    .mobile-nav-icon {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      color: white;
+    }
+    section {
+      padding: 80px 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+    section h2 {
+      color: var(--primary);
+      margin-bottom: 25px;
+      border-left: 5px solid var(--secondary);
+      padding-left: 15px;
+      font-size: 1.8rem;
+    }
+    ul {
+      margin-left: 25px;
+      line-height: 1.8;
+      list-style-type: none;
+    }
+    ul li {
+      margin-bottom: 10px;
+      position: relative;
+    }
+    ul li:before {
+      content: "•";
+      color: var(--secondary);
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+      font-size: 1.2rem;
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    a:hover {
+      color: var(--secondary);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border 0.3s;
+    }
+    form input:focus, form textarea:focus {
+      border: 1px solid var(--primary);
+      outline: none;
+    }
+    .profile-pic {
+      width: 220px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 0 auto 25px;
+      display: block;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      border: 5px solid var(--light);
+      transition: transform 0.3s;
+    }
+    .profile-pic:hover {
+      transform: scale(1.05);
+    }
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    footer img {
+      margin: 0 15px;
+      vertical-align: middle;
+      transition: transform 0.3s;
+      filter: brightness(0) invert(1);
+    }
+    footer img:hover {
+      transform: scale(1.2);
+    }
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: var(--dark);
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 80px;
+      z-index: 1000;
+    }
+    .sidebar a {
+      padding: 15px 30px;
+      text-decoration: none;
+      font-size: 18px;
+      color: white;
+      display: block;
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      background-color: var(--primary);
+      padding-left: 35px;
+    }
+    .overlay {
+      height: 100%;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 999;
+    }
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-nav-icon {
+        display: block;
+      }
+      section {
+        padding: 50px 20px;
+        margin: 20px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Geetanjali</h1>
+    <p>CA Aspirant | Audit & Finance Enthusiast</p>
+    <nav>
+      <div class="desktop-nav">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="mobile-nav-icon" onclick="toggleMenu()">☰</div>
+    </nav>
+  </header>
+
+  <!-- Sidebar for mobile -->
+  <div id="sidebar" class="sidebar">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#education" onclick="closeMenu()">Education</a>
+    <a href="#experience" onclick="closeMenu()">Experience</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
+  <div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <img src="geet.png" alt="Geetanjali" class="profile-pic">
+    <p>Hello! I’m <strong>Geetanjali</strong>, a CA aspirant with a passion for audit, compliance, and corporate finance. I bring hands-on experience in auditing for listed companies and aim to grow as a value-driven finance professional.</p>
+    <p>I’m driven by learning, responsibility, and detail, and I'm always looking for opportunities that challenge me and contribute meaningfully to organizational success.</p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul>
+      <li>CA Intermediate Group 2 – 233/400 – Nov 2023</li>
+      <li>CA Intermediate Group 1 – 228/400 – Nov 2022</li>
+      <li>CA Foundation – 211/400 – Jul 2021</li>
+      <li>B.Com – University of Delhi – 7.2 CGPA – 2022</li>
+      <li>Class 12 (CBSE) – 78.8% – 2019</li>
+      <li>Class 10 (CBSE) – 9.8 CGPA – 2017</li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <p><strong>Suresh Kumar Mittal & Co.</strong> <em>(Aug 2023 – Present)</em></p>
+    <ul>
+      <li>Handled statutory and tax audits for various listed and unlisted companies.</li>
+      <li>Assisted with SEBI LODR compliance and regulatory filings.</li>
+      <li>Conducted inventory and fixed asset verifications for large corporations.</li>
+      <li>Worked directly with clients from textile, chemical, and power sectors.</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>MS Excel, Word, PowerPoint (Advanced)</li>
+      <li>Accounting Tools: SAP, Tally ERP, NAV Dynamics, Bizsol</li>
+      <li>Audit, Internal Control Evaluation, Compliance Testing</li>
+      <li>Communication, Documentation, Team Collaboration</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form action="https://formspree.io/f/xpwrjvok" method="POST">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" required />
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" required />
+      <label for="message">Your Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+<footer>
+  <p>Connect with me:</p>
+  <div>
+    <a href="https://www.linkedin.com/in/kgeetanjali" target="_blank">
+      <img src="linkedin.png" alt="LinkedIn" width="30" height="30">
+    </a>
+    <a href="https://www.instagram.com/g_e_e_t___?igsh=bnZ1Ymx3NzVxdGRm" target="_blank">
+      <img src="ig.png" alt="Instagram" width="30" height="30">
+    </a>
+  </div>
+
+  <p style="margin-top: 20px;">
+    This website is created by <strong> —
+    <a href="https://www.instagram.com/__kashyap.om__" target="_blank" style="color: white; font-weight: bold;">
+      @__kashyap.om__
+    </a></strong>
+  </p>
+
+  <p style="margin-top: 10px;">&copy; 2025 Geetanjali. All rights reserved.</p>
+</footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sidebar").style.width = "250px";
+      document.getElementById("overlay").style.display = "block";
+    }
+    function closeMenu() {
+      document.getElementById("sidebar").style.width = "0";
+      document.getElementById("overlay").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
